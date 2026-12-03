@@ -11,11 +11,11 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDe
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityMetadata
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityTeleport
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSpawnEntity
-import org.bukkit.Bukkit
 import org.bukkit.Location
 import org.bukkit.entity.Player
 import java.util.Optional
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
@@ -28,10 +28,9 @@ import kotlin.math.roundToInt
  * at 0.6..1.0 blocks whatever the floor height (slabs, paths, carpet); a fake block can't, since
  * it's always a full block.
  */
-@Suppress("UnstableApiUsage")
 internal class CrawlBox(private val player: Player) {
 
-    private val id = Bukkit.getUnsafe().nextEntityId()
+    private val id = ids.getAndDecrement()
     private var spawned = false
     private var lastX = 0.0
     private var lastY = 0
@@ -91,6 +90,12 @@ internal class CrawlBox(private val player: Player) {
     private fun send(packet: PacketWrapper<*>) = PacketEvents.getAPI().playerManager.sendPacket(player, packet)
 
     private companion object {
+        /**
+         * Client-only entity ids, counted down from the top so they never meet the server's ids,
+         * which count up from 0. (Paper 26.2 removed UnsafeValues.nextEntityId.)
+         */
+        val ids = AtomicInteger(Int.MAX_VALUE)
+
         /** Shared-flags bit for "invisible". */
         const val INVISIBLE: Byte = 0x20
     }
