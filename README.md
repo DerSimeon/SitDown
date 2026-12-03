@@ -6,7 +6,7 @@ Laying uses a mannequin in the sleeping pose with your skin and armor, so it wor
 
 ## Requirements
 
-- Paper 1.21.11 or 26.x
+- Paper 1.21.11 or 26.x. Tested on 1.21.11 and 26.2. Other 26.x versions should work but haven't been tried.
 - Java 25 on the server
 - Internet access on the first start. SitDown downloads Kotlin and its two config/command libraries into the server's `libraries/` folder instead of bundling them, so the jar stays small.
 
@@ -68,14 +68,10 @@ Everything lives in `config.conf`, and each option has a comment explaining it. 
 
 ## API
 
-The `sitdown-api` module has the interface, the `SitPose` enum and two events. It isn't on a Maven repository yet. Until it is, build it locally:
-
-```
-./gradlew :sitdown-api:publishToMavenLocal
-```
+The `sitdown-api` module has the interface, the `SitPose` enum and two events. It's on Maven Central:
 
 ```kotlin
-repositories { mavenLocal() }
+repositories { mavenCentral() }
 dependencies { compileOnly("lol.simeon:sitdown-api:1.0.0") }
 ```
 
