@@ -33,15 +33,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # tags, for the diff below
+
+      # Central caps files per month, so plugin-only releases don't republish an unchanged API.
+      - name: Check for API changes
+        id: api
+        run: |
+          prev=$(git describe --tags --abbrev=0 --match 'v*' "$GITHUB_REF_NAME^" 2>/dev/null || true)
+          if [ -n "$prev" ] && git diff --quiet "$prev" "$GITHUB_REF_NAME" -- api/; then
+            echo "api/ unchanged since $prev, skipping Maven Central." >> "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-java@v5
+        if: steps.api.outputs.changed == 'true'
         with:
           distribution: temurin
           java-version: 25
 
       - uses: gradle/actions/setup-gradle@v5
+        if: steps.api.outputs.changed == 'true'
 
       - name: Publish to Maven Central
+        if: steps.api.outputs.changed == 'true'
         env:
           # The raw secret is masked by GitHub. It is decoded into a shell variable inside this step
           # and exported only into Gradle's process — never written to GITHUB_ENV, so the decoded
