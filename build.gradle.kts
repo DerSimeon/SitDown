@@ -11,7 +11,8 @@ plugins {
 }
 
 group = "lol.simeon"
-version = "1.0.0"
+// Release version comes from the publish tag (v1.2.3 -> 1.2.3); the Central Portal rejects SNAPSHOTs.
+version = providers.gradleProperty("sitdown.version").orElse("1.0.0").get()
 
 repositories {
     mavenCentral()

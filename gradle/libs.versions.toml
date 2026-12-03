@@ -8,12 +8,14 @@ kocon = "0.1.0"
 polyglot = "1.4.0"
 paper = "1.21.11-R0.1-SNAPSHOT"
 testify = "2.0.0"
+mavenPublish = "0.30.0"
 packetevents = "2.14.0"
 
 [plugins]
 kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+mavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }
 run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-task" }
 resource-factory = { id = "xyz.jpenilla.resource-factory-paper-convention", version.ref = "resource-factory" }
 gremlin = { id = "xyz.jpenilla.gremlin-gradle", version.ref = "gremlin" }
